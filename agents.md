@@ -41,7 +41,7 @@ Caches are the only map-spawned income. One death = one 100 cache at death pos. 
 |---|---|---|
 | Hitscan shot | -3 per shot, 100ms interval = max 30/s drain |
 | Cannot fire | blocked at 3 hull or less |
-| Super (E) | -50, requires 51+, 10s 3x dmg + 2x speed, blocks shield |
+| Super (E) | -50, requires 51+, 10s 3x dmg + 1.75x speed, blocks shield |
 | Shield (R) | -80, requires 81+, 10s full immunity, trigger dead while up (projector hand) |
 | Super Jump (Shift+Space) | -20, high launch |
 | Normal jump (Space) | 0, free verticality via pads |
@@ -59,7 +59,7 @@ Math:
 All pilots use the same chassis and actions. No character picks, no class abilities.
 
 * **Fire (LMB):** hitscan shot, -2 hull per shot.
-* **Super (E):** -50 hull, 10s of 3x damage + 2x speed. Blocks shield while active.
+* **Super (E):** -50 hull, 10s of 3x damage + 1.75x speed. Blocks shield while active.
 * **Shield (R):** -80 hull, 10s full immunity. Firing disabled while shield is up. Blocked while Super is active.
 * **Jump (Space):** normal jump; **Super Jump (Shift+Space):** -20 hull for a high launch.
 * **Crouch (C):** stationary, 3x hull regen after calm period.
@@ -77,7 +77,7 @@ Loop: spend hull to frag -> drop cache -> winner siphons 100 -> snowball -> vict
 
 ## 7. Movement / Position Costs
 
-* Walk 7, run 12 always-run, crouch 0. Crouch = trade all mobility for 3x regen.
+* Walk 7, run 11 always-run, crouch 0. Crouch = trade all mobility for 3x regen.
 * Jump pads: free, 6 active, 28s life, 2.2u radius, 1.2s CD, high launch + extra air steer for 3s.
 * Portals: free, coin-flip to appear if none active, 10s life, 2.5u radius. 1.5s warp CD.
 * Proximity radar only under 100u, crouched shells hidden — info is scarce, positioning matters.

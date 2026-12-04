@@ -1120,7 +1120,7 @@ export class GameEngine {
       let speed = CFG.RUN_SPEED
 
       if (this.localPlayer.superActive) {
-        speed *= 2.0
+        speed *= 1.75
       }
       const rageNow = Date.now()
       // Jump-pad air boost: extra steering speed while airborne after a launch
@@ -1179,8 +1179,8 @@ export class GameEngine {
               this.setCrouching(false)
             }
             this.vy = CFG.JUMP_PAD_LAUNCH_VY
-            // Air-boost window covers the whole flight (up + down ≈ 2.7s)
-            this.padBoostUntil = now + 3000
+            // Air-boost window covers most of the flight (up + down ≈ 2.5s)
+            this.padBoostUntil = now + 2500
             sound.playJumpPadLaunch()
             this.scene.triggerJumpPadEffect(pad.x, pad.y, pad.z)
 

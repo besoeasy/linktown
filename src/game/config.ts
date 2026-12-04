@@ -2,10 +2,10 @@
 import { MAP_SIZE } from './map'
 
 // Movement scales linearly with arena size so full-map traversal time stays
-// constant (~25s edge-to-edge at run speed). Reference tuning was done at
-// 300x300 (12 u/s run, 7 u/s walk); changing MAP_SIZE in map.ts rescales both.
+// constant (~27s edge-to-edge at run speed). Reference tuning was done at
+// 300x300 (11 u/s run, 7 u/s walk); changing MAP_SIZE in map.ts rescales both.
 const REFERENCE_MAP_SIZE = 300
-const REFERENCE_RUN_SPEED = 12   // units/sec sprint at reference size
+const REFERENCE_RUN_SPEED = 11   // units/sec sprint at reference size
 const REFERENCE_WALK_SPEED = 7   // units/sec base walk at reference size
 const speedScale = MAP_SIZE / REFERENCE_MAP_SIZE
 const round1 = (n: number) => Math.round(n * 10) / 10
@@ -22,7 +22,7 @@ export const CFG = {
   PLAYER_HEIGHT: 2.3,
   EYE_HEIGHT: 1.95,
   CROUCH_EYE_HEIGHT: 0.85,
-  AUTO_CROUCH_MS: 5000,     // Auto-crouch after 5s of no movement
+  AUTO_CROUCH_MS: 6500,     // Auto-crouch after 6.5s of no movement
   MAX_HEALTH: 500,          // Hull = nanite census (lore.md:23)
   REGEN_DELAY: 3000,        // Calm period (no damage taken, no hull spent) before hull rebuild starts
   REGEN_RATE: 4,            // Hull rebuilt per second once the calm period completes
@@ -40,15 +40,15 @@ export const CFG = {
   JUMP_PAD_WARNING_TIME: 5, // Warning flicker phase in seconds before despawn
   JUMP_PAD_RADIUS: 2.2,     // Step-on activation radius in world units
   JUMP_PAD_COOLDOWN_MS: 1200,// Anti-retrigger cooldown per entity (ms)
-  JUMP_PAD_LAUNCH_VY: 44,   // Vertical launch velocity (clears ~30u height)
-  JUMP_PAD_MOMENTUM_BOOST: 1.5, // Airborne speed multiplier after a pad launch
+  JUMP_PAD_LAUNCH_VY: 48,   // Vertical launch velocity (clears ~30u height)
+  JUMP_PAD_MOMENTUM_BOOST: 1.25, // Airborne speed multiplier after a pad launch
   PORTAL_ROLL_MS: 10000,    // Roll for a portal spawn this often
   PORTAL_CHANCE: 0.5,       // Chance per roll (only when none active)
   PORTAL_LIFETIME: 10,      // Seconds a portal pair stays open
   PORTAL_RADIUS: 2.5,       // Step-in trigger radius at each mouth
-  JUMP_SPEED: 18,           // Base vertical jump velocity
-  GRAVITY: 32,              // Gravity units/sec^2
-  SUPER_JUMP_SPEED: 44,     // High jump velocity (~10x height)
+  JUMP_SPEED: 20,           // Base vertical jump velocity
+  GRAVITY: 38,              // Gravity units/sec^2
+  SUPER_JUMP_SPEED: 48,     // High jump velocity (~30u height)
   SUPER_JUMP_COST: 20,      // Nanite mass spent per Super Jump
   DMG_SINGLE: 20,           // Base hitscan damage
   SUPER_MULT: 3,            // 3x damage multiplier while Super is active
