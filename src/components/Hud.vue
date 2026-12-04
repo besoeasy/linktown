@@ -39,7 +39,7 @@ let timerRaf: number | null = null
 const pingColor = computed(() => {
   const p = props.telemetry?.ping ?? 0
   if (p < 50) return '#10b981'
-  if (p < 100) return '#00f0ff'
+  if (p < 100) return '#e08a3a'
   if (p < 150) return '#f59e0b'
   return '#ef4444'
 })
@@ -390,7 +390,7 @@ const reprintPercent = computed(() => {
             class="hull-fill"
             :style="{
               width: `${hullPercent}%`,
-              background: hullPercent < 25 ? '#ef4444' : hullPercent < 50 ? '#f59e0b' : '#00f0ff'
+              background: hullPercent < 25 ? '#ef4444' : hullPercent < 50 ? '#f59e0b' : '#e08a3a'
             }"
           ></div>
         </div>
@@ -448,7 +448,7 @@ const reprintPercent = computed(() => {
               :style="{
                 strokeDasharray: '100',
                 strokeDashoffset: `${100 - rPercent}`,
-                stroke: player.superActive ? 'rgba(255, 255, 255, 0.15)' : player.shieldActive ? '#00f0ff' : '#64748b'
+                stroke: player.superActive ? 'rgba(255, 255, 255, 0.15)' : player.shieldActive ? '#e08a3a' : '#64748b'
               }"
             />
           </svg>
@@ -465,7 +465,7 @@ const reprintPercent = computed(() => {
             class="bottom-border-line"
             :style="{
               width: `${rPercent}%`,
-              backgroundColor: player.superActive ? 'transparent' : player.shieldActive ? '#00f0ff' : 'rgba(0, 240, 255, 0.4)'
+              backgroundColor: player.superActive ? 'transparent' : player.shieldActive ? '#e08a3a' : 'rgba(224, 138, 58, 0.4)'
             }"
           ></div>
         </div>
@@ -571,7 +571,7 @@ const reprintPercent = computed(() => {
   display: flex;
   flex-direction: column;
   background: rgba(11, 14, 22, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.3);
+  border: 1px solid rgba(224, 138, 58, 0.3);
   padding: 6px 18px;
   border-radius: 6px;
   backdrop-filter: blur(8px);
@@ -580,7 +580,7 @@ const reprintPercent = computed(() => {
 .timer-label {
   font-size: 11px;
   letter-spacing: 2px;
-  color: #00f0ff;
+  color: #e08a3a;
   font-weight: 700;
 }
 
@@ -717,7 +717,7 @@ const reprintPercent = computed(() => {
 }
 
 .killer {
-  color: #00f0ff;
+  color: #e08a3a;
 }
 
 .skull {
@@ -751,7 +751,7 @@ const reprintPercent = computed(() => {
 
 .ch-line {
   position: absolute;
-  background: rgba(0, 240, 255, 0.8);
+  background: rgba(224, 138, 58, 0.8);
 }
 
 .crosshair.hit-confirm .ch-line {
@@ -874,7 +874,7 @@ const reprintPercent = computed(() => {
 }
 .chat-line {
   background: rgba(11, 14, 22, 0.72);
-  border-left: 3px solid #00f0ff;
+  border-left: 3px solid #e08a3a;
   padding: 3px 10px;
   border-radius: 4px;
   font-size: 13px;
@@ -895,7 +895,7 @@ const reprintPercent = computed(() => {
   align-items: center;
   gap: 8px;
   background: rgba(11, 14, 22, 0.92);
-  border: 1px solid rgba(0, 240, 255, 0.5);
+  border: 1px solid rgba(224, 138, 58, 0.5);
   border-radius: 6px;
   padding: 6px 10px;
   pointer-events: auto;
@@ -904,7 +904,7 @@ const reprintPercent = computed(() => {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
-  color: #00f0ff;
+  color: #e08a3a;
 }
 .chat-input {
   flex: 1;
@@ -964,7 +964,7 @@ const reprintPercent = computed(() => {
 }
 
 .hull-val {
-  color: #00f0ff;
+  color: #e08a3a;
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -1060,7 +1060,7 @@ const reprintPercent = computed(() => {
   border-radius: 4px;
   font-size: 14px;
   font-weight: 700;
-  color: #00f0ff;
+  color: #e08a3a;
 }
 
 .key-bind.key-disabled {
@@ -1101,7 +1101,7 @@ const reprintPercent = computed(() => {
   align-items: center;
   gap: 8px;
   background: rgba(11, 14, 22, 0.85);
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  border: 1px solid rgba(224, 138, 58, 0.25);
   border-radius: 6px;
   padding: 6px 14px;
   backdrop-filter: blur(8px);
@@ -1128,7 +1128,7 @@ const reprintPercent = computed(() => {
   font-weight: 700;
 }
 
-.text-cyan { color: #00f0ff; }
+.text-cyan { color: #e08a3a; }
 .text-emerald { color: #10b981; }
 .text-white { color: #ffffff; }
 .text-muted { color: rgba(255, 255, 255, 0.65); }
@@ -1139,7 +1139,7 @@ const reprintPercent = computed(() => {
   inset: 0;
   pointer-events: none;
   z-index: 10;
-  box-shadow: inset 0 0 110px rgba(0, 240, 255, 0.42), inset 0 0 45px rgba(0, 180, 255, 0.25);
+  box-shadow: inset 0 0 110px rgba(224, 138, 58, 0.42), inset 0 0 45px rgba(0, 180, 255, 0.25);
   animation: shieldPulse 1.8s infinite ease-in-out;
 }
 
@@ -1147,8 +1147,8 @@ const reprintPercent = computed(() => {
   position: absolute;
   inset: 0;
   background-image: 
-    radial-gradient(rgba(0, 240, 255, 0.12) 18%, transparent 19%),
-    radial-gradient(rgba(0, 240, 255, 0.08) 18%, transparent 19%);
+    radial-gradient(rgba(224, 138, 58, 0.12) 18%, transparent 19%),
+    radial-gradient(rgba(224, 138, 58, 0.08) 18%, transparent 19%);
   background-size: 40px 40px;
   background-position: 0 0, 20px 20px;
   opacity: 0.65;
@@ -1158,10 +1158,10 @@ const reprintPercent = computed(() => {
   position: absolute;
   width: 48px;
   height: 48px;
-  border-color: #00f0ff;
+  border-color: #e08a3a;
   border-style: solid;
   opacity: 0.8;
-  filter: drop-shadow(0 0 8px #00f0ff);
+  filter: drop-shadow(0 0 8px #e08a3a);
 }
 
 .bracket-tl {
@@ -1198,8 +1198,8 @@ const reprintPercent = computed(() => {
   left: 50%;
   transform: translateX(-50%);
   background: rgba(11, 17, 28, 0.92);
-  border: 1px solid #00f0ff;
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5), inset 0 0 10px rgba(0, 240, 255, 0.2);
+  border: 1px solid #e08a3a;
+  box-shadow: 0 0 25px rgba(224, 138, 58, 0.5), inset 0 0 10px rgba(224, 138, 58, 0.2);
   border-radius: 6px;
   padding: 8px 20px;
   display: flex;
@@ -1216,8 +1216,8 @@ const reprintPercent = computed(() => {
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 2px;
-  color: #00f0ff;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  color: #e08a3a;
+  text-shadow: 0 0 10px rgba(224, 138, 58, 0.6);
 }
 
 .shield-time-left {
@@ -1225,7 +1225,7 @@ const reprintPercent = computed(() => {
   font-size: 12px;
   font-weight: 700;
   color: #e0f2fe;
-  background: rgba(0, 240, 255, 0.2);
+  background: rgba(224, 138, 58, 0.2);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -1247,21 +1247,21 @@ const reprintPercent = computed(() => {
 
 @keyframes shieldPulse {
   0% { opacity: 0.85; }
-  50% { opacity: 1; box-shadow: inset 0 0 140px rgba(0, 240, 255, 0.55), inset 0 0 60px rgba(0, 240, 255, 0.35); }
+  50% { opacity: 1; box-shadow: inset 0 0 140px rgba(224, 138, 58, 0.55), inset 0 0 60px rgba(224, 138, 58, 0.35); }
   100% { opacity: 0.85; }
 }
 
 .room-chip {
   cursor: pointer;
-  background: rgba(0, 240, 255, 0.15) !important;
-  border-color: rgba(0, 240, 255, 0.5) !important;
+  background: rgba(224, 138, 58, 0.15) !important;
+  border-color: rgba(224, 138, 58, 0.5) !important;
   transition: all 0.2s ease;
   user-select: none;
 }
 
 .room-chip:hover {
-  background: rgba(0, 240, 255, 0.3) !important;
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+  background: rgba(224, 138, 58, 0.3) !important;
+  box-shadow: 0 0 12px rgba(224, 138, 58, 0.5);
   transform: translateY(-1px);
 }
 
@@ -1280,7 +1280,7 @@ const reprintPercent = computed(() => {
   animation: none;
 }
 .contact-chip.threat-cold .telem-val {
-  color: #00f0ff;
+  color: #e08a3a;
 }
 .contact-chip.threat-warm {
   background: rgba(245, 158, 11, 0.15) !important;
@@ -1324,8 +1324,8 @@ const reprintPercent = computed(() => {
 }
 
 @keyframes bannerGlow {
-  0% { box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); }
-  100% { box-shadow: 0 0 30px rgba(0, 240, 255, 0.7); }
+  0% { box-shadow: 0 0 15px rgba(224, 138, 58, 0.4); }
+  100% { box-shadow: 0 0 30px rgba(224, 138, 58, 0.7); }
 }
 
 /* Chassis destroyed / reprint overlay */

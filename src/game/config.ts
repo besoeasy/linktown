@@ -65,4 +65,4 @@ export const CHASSIS = {
 } as const
 
 // Single RX-11 chassis - all pilots use the same loadout.
-export const PLAYER_COLOR = '#00f0ff'
+export const PLAYER_COLOR = '#e08a3a'

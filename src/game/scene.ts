@@ -52,7 +52,7 @@ function createNameplateTexture(name: string, isBot = false): THREE.CanvasTextur
 
     // Cyber border
     ctx.lineWidth = 3
-    ctx.strokeStyle = isBot ? 'rgba(100, 116, 139, 0.8)' : '#00f0ff'
+    ctx.strokeStyle = isBot ? 'rgba(120, 120, 110, 0.8)' : '#e08a3a'
     ctx.beginPath()
     if (ctx.roundRect) {
       ctx.roundRect(8, 8, 240, 48, 10)
@@ -65,7 +65,7 @@ function createNameplateTexture(name: string, isBot = false): THREE.CanvasTextur
     ctx.font = 'bold 22px monospace'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillStyle = isBot ? '#94a3b8' : '#38bdf8'
+    ctx.fillStyle = isBot ? '#b8b2a8' : '#f2c078'
     ctx.fillText(name.slice(0, 14).toUpperCase(), 128, 32)
   }
   const texture = new THREE.CanvasTexture(canvas)
@@ -109,13 +109,13 @@ function createGroundAlbedo(sizeMeters: number): THREE.CanvasTexture {
   const rnd = mulberry32(3049)
   const w2p = (wx: number) => ((wx / sizeMeters) + 0.5) * S // world -> pixel
 
-  // Base: west sandstone -> east grass, vertical gradient in canvas space.
+  // Base: arid scrubland -> worn dirt/rock, grounded tactical palette.
   const base = ctx.createLinearGradient(0, 0, S, 0)
-  base.addColorStop(0, '#a0845c')
-  base.addColorStop(0.38, '#8a7a52')
-  base.addColorStop(0.5, '#6f7a4a')
-  base.addColorStop(0.62, '#5d7a3e')
-  base.addColorStop(1, '#4a6e34')
+  base.addColorStop(0, '#8f7658')
+  base.addColorStop(0.35, '#7f6a50')
+  base.addColorStop(0.5, '#6f654d')
+  base.addColorStop(0.68, '#5f6244')
+  base.addColorStop(1, '#55603f')
   ctx.fillStyle = base
   ctx.fillRect(0, 0, S, S)
 
@@ -125,8 +125,8 @@ function createGroundAlbedo(sizeMeters: number): THREE.CanvasTexture {
     const east = x / S > 0.5
     const g = ctx.createRadialGradient(x, y, 0, x, y, r)
     const c = east
-      ? (rnd() < 0.5 ? '74,110,52' : '96,120,58')
-      : (rnd() < 0.5 ? '150,120,84' : '122,104,70')
+      ? (rnd() < 0.5 ? '82,92,58' : '104,98,62')
+      : (rnd() < 0.5 ? '138,112,78' : '112,96,68')
     g.addColorStop(0, `rgba(${c},0.20)`)
     g.addColorStop(1, `rgba(${c},0)`)
     ctx.fillStyle = g
@@ -192,8 +192,8 @@ function createGroundAlbedo(sizeMeters: number): THREE.CanvasTexture {
     ctx.fillStyle = 'rgba(12,13,16,0.35)'
     ctx.fillRect(pcx + off - 3, 0, 6, S)
   }
-  // Avenue edge lines (worn cyan conduit paint).
-  ctx.fillStyle = 'rgba(0,220,230,0.5)'
+  // Avenue edge lines (worn safety paint).
+  ctx.fillStyle = 'rgba(214, 166, 74, 0.45)'
   ctx.fillRect(pcx - aveHalf - 1, 0, 2, S)
   ctx.fillRect(pcx + aveHalf - 1, 0, 2, S)
 
@@ -218,8 +218,8 @@ function createGroundAlbedo(sizeMeters: number): THREE.CanvasTexture {
     ctx.stroke()
   }
 
-  // Faint nanite seams: large hex-grid hint, very low alpha.
-  ctx.strokeStyle = 'rgba(0,240,255,0.05)'
+  // Faint utility seams: large hex-grid hint, very low alpha.
+  ctx.strokeStyle = 'rgba(180, 170, 145, 0.045)'
   ctx.lineWidth = 2
   const hexR = 64
   const hexW = Math.sqrt(3) * hexR
@@ -307,27 +307,27 @@ function createShieldWallTexture(): THREE.CanvasTexture {
   // Rising energy columns (tile horizontally every 32 px = ~3.75 m on the wall)
   for (let x = 0; x < W; x += 32) {
     const g = ctx.createLinearGradient(x, 0, x + 14, 0)
-    g.addColorStop(0, 'rgba(0,240,255,0)')
-    g.addColorStop(0.5, 'rgba(0,240,255,0.85)')
-    g.addColorStop(1, 'rgba(0,240,255,0)')
+    g.addColorStop(0, 'rgba(255,190,100,0)')
+    g.addColorStop(0.5, 'rgba(255,190,100,0.75)')
+    g.addColorStop(1, 'rgba(255,190,100,0)')
     ctx.fillStyle = g
     ctx.fillRect(x, 0, 14, H)
     // hot core line
-    ctx.fillStyle = 'rgba(220,255,255,0.9)'
+    ctx.fillStyle = 'rgba(255,235,200,0.85)'
     ctx.fillRect(x + 6, 0, 2, H)
   }
 
   // Stabilizer bands: brighter horizontal rails, faint between-lines
   for (let y = 0; y < H; y += 64) {
-    ctx.fillStyle = 'rgba(0,240,255,0.5)'
+    ctx.fillStyle = 'rgba(255,200,120,0.45)'
     ctx.fillRect(0, y, W, 3)
-    ctx.fillStyle = 'rgba(0,240,255,0.16)'
+    ctx.fillStyle = 'rgba(255,190,110,0.14)'
     ctx.fillRect(0, y + 32, W, 1.5)
   }
 
   // Drifting sparks caught in the field
   for (let i = 0; i < 60; i++) {
-    ctx.fillStyle = `rgba(200,255,255,${0.25 + Math.random() * 0.5})`
+    ctx.fillStyle = `rgba(255,235,200,${0.2 + Math.random() * 0.4})`
     ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2)
   }
 
@@ -1514,8 +1514,9 @@ export class SceneRenderer {
 
   private constructor(canvas: HTMLCanvasElement) {
     this.scene = new THREE.Scene()
-    // Atmospheric daytime depth haze (bright sky blue)
-    this.scene.fog = new THREE.FogExp2(0x7ab0d0, 0.00055)
+    // Atmospheric depth haze (dusty battlefield haze, Apex/Farlight-style)
+    this.scene.fog = new THREE.FogExp2(0xb8a78d, 0.00075)
+    this.scene.background = new THREE.Color(0xb8a78d)
 
     // Canvas AA is off: the frame is produced by the post stack (multisampled
     // scene pass render target), so a multisampled default framebuffer is
@@ -1617,8 +1618,8 @@ export class SceneRenderer {
       roughness: 0.3,
       metalness: 0.9
     })
-    this.armConduitMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff })
-    this.armCoreMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+    this.armConduitMat = new THREE.MeshBasicMaterial({ color: 0xe08a3a })
+    this.armCoreMat = new THREE.MeshBasicMaterial({ color: 0xe08a3a })
 
     // 1. Sleek Tapered Forearm Chassis (8-sided faceted profile instead of flat box)
     const sleeveGeo = new THREE.CylinderGeometry(0.046, 0.058, 0.32, 8)
@@ -1742,7 +1743,7 @@ export class SceneRenderer {
 
     // Shield projector lens: blooms on the open palm when the barrier is up
     // (barrel sinks away — the hand stops being a gun).
-    this.shieldLensMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+    this.shieldLensMat = new THREE.MeshBasicMaterial({ color: 0xe08a3a })
     const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.027, 0.014, 16), this.shieldLensMat)
     lens.rotation.x = Math.PI / 2
     lens.position.set(0, 0.004, -0.125)
@@ -1888,7 +1889,7 @@ export class SceneRenderer {
     // Glowing cyan boundary ring (pulsed in render())
     const fpRingGeo = new THREE.TorusGeometry(0.5, 0.01, 8, 36, Math.PI * 1.6)
     this.fpShieldRingMat = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xe08a3a,
       transparent: true,
       opacity: 0.45,
       blending: THREE.AdditiveBlending
@@ -1899,11 +1900,11 @@ export class SceneRenderer {
 
     // Fresnel kinetic dome: whisper-thin fill + BackSide rim shell so the
     // shield reads at the screen edges and never clouds the crosshair.
-    this.fpShieldDomeMat = makeShieldDomeMaterial(0x38bdf8)
+    this.fpShieldDomeMat = makeShieldDomeMaterial(0xd69a5a)
     const fpDome = new THREE.Mesh(new THREE.SphereGeometry(0.48, 32, 24), this.fpShieldDomeMat)
     this.firstPersonShield.add(fpDome)
     this.fpShieldRimMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xd69a5a,
       transparent: true,
       opacity: 0.5,
       blending: THREE.AdditiveBlending,
@@ -1925,26 +1926,26 @@ export class SceneRenderer {
     sky.material.fog = false
     this.scene.add(sky)
 
-    sky.turbidity.value = 2.5
-    sky.rayleigh.value = 0.7
-    sky.mieCoefficient.value = 0.002
-    sky.mieDirectionalG.value = 0.65
+    // Dusty late-afternoon atmosphere for a grounded tactical look.
+    sky.turbidity.value = 8
+    sky.rayleigh.value = 1.2
+    sky.mieCoefficient.value = 0.018
+    sky.mieDirectionalG.value = 0.82
 
     // Sun direction aligned with primary sun directional light (late-afternoon angle)
     sky.sunPosition.value.copy(SUN_DIR)
   }
 
   private setupLighting(shadowMapSize: number) {
-    // Apex-style bright daylight: high ambient fill so shadows stay readable
-    // and everything is lit up. One soft sun for direction + grounding.
-    const hemi = new THREE.HemisphereLight(0xdcecff, 0x6a7258, 0.95)
+    // Tactical late-afternoon daylight: readable shadows, warmer sun, cooler fill.
+    const hemi = new THREE.HemisphereLight(0xc9d6e3, 0x7a6a52, 0.75)
     this.scene.add(hemi)
 
     // One dominant warm sun preserves readable form and long directional shadows.
     // The orthographic frustum is a tight box that follows the camera
     // (see updateShadowFrustum) instead of covering the whole arena: far
     // fewer casters per shadow pass and ~2x sharper shadow texels.
-    const sun = new THREE.DirectionalLight(0xfff0d0, 2.6)
+    const sun = new THREE.DirectionalLight(0xffe2b8, 3.1)
     sun.position.copy(SUN_DIR).multiplyScalar(250)
     sun.target.position.set(0, 0, 0)
     sun.castShadow = true
@@ -1957,7 +1958,7 @@ export class SceneRenderer {
     sun.shadow.camera.bottom = -SHADOW_HALF_EXTENT
     sun.shadow.bias = -0.00006
     sun.shadow.normalBias = 0.025
-    sun.shadow.radius = 1.5
+    sun.shadow.radius = 1.2
     this.scene.add(sun, sun.target)
     this.sun = sun
 
@@ -1967,13 +1968,13 @@ export class SceneRenderer {
     this.shadowRight.crossVectors(THREE.Object3D.DEFAULT_UP, z).normalize()
     this.shadowUp.crossVectors(z, this.shadowRight).normalize()
 
-    // Generous opposing fill keeps shaded faces lit — no crushed blacks.
-    const fill = new THREE.DirectionalLight(0xbdd2e8, 0.4)
+    // Cool opposing fill keeps shaded faces readable without flattening contrast.
+    const fill = new THREE.DirectionalLight(0x9fb3c9, 0.55)
     fill.position.set(-100, 80, -80)
     this.scene.add(fill)
 
-    // Base ambient lift so deep shade never goes murky.
-    const ambient = new THREE.AmbientLight(0xc4d2e0, 0.3)
+    // Low ambient lift so deep shade keeps shape.
+    const ambient = new THREE.AmbientLight(0xb8c2cc, 0.18)
     this.scene.add(ambient)
   }
 
@@ -2142,35 +2143,35 @@ export class SceneRenderer {
 
     // 3. Procedural architectural PBR materials for map boxes
     const texConcrete = createSciFiPanelTexture({
-      baseColor: '#cbd5e1',
-      highlightColor: '#e8eff5',
-      seamColor: '#64748b',
-      rivetColor: '#334155',
-      accentColor: '#00f0ff',
+      baseColor: '#9a948a',
+      highlightColor: '#b4aea3',
+      seamColor: '#5a5752',
+      rivetColor: '#3a3936',
+      accentColor: '#c48a45',
       label: 'MRD-HUB'
     })
     const texDarkAlloy = createSciFiPanelTexture({
-      baseColor: '#303742',
-      highlightColor: '#475262',
-      seamColor: '#171c23',
-      rivetColor: '#0f141a',
-      accentColor: '#38bdf8',
+      baseColor: '#4a4f55',
+      highlightColor: '#676d75',
+      seamColor: '#24282d',
+      rivetColor: '#171a1e',
+      accentColor: '#8fa3b3',
       ventPlates: true
     })
     const texBarren = createSciFiPanelTexture({
-      baseColor: '#967451',
-      highlightColor: '#b8946e',
-      seamColor: '#4d3722',
-      rivetColor: '#2b1c0e',
-      accentColor: '#f59e0b',
+      baseColor: '#7a6248',
+      highlightColor: '#9a7d5d',
+      seamColor: '#3f3123',
+      rivetColor: '#2a2017',
+      accentColor: '#d29a52',
       label: 'MINING-SEC'
     })
     const texTerra = createSciFiPanelTexture({
-      baseColor: '#4f7838',
-      highlightColor: '#69994c',
-      seamColor: '#283d1c',
-      rivetColor: '#1a2613',
-      accentColor: '#4ade80',
+      baseColor: '#5f664d',
+      highlightColor: '#7a8263',
+      seamColor: '#313628',
+      rivetColor: '#1f2319',
+      accentColor: '#9aa57a',
       label: 'ECO-ZONE'
     })
     const texBlastDoor = createBlastDoorTexture()
@@ -2203,9 +2204,9 @@ export class SceneRenderer {
         this.shieldWallTex = tex
         const mat = new THREE.MeshBasicMaterial({
           map: tex,
-          color: 0x66f6ff,
+          color: 0xffc978,
           transparent: true,
-          opacity: 0.42,
+          opacity: 0.28,
           blending: THREE.AdditiveBlending,
           side: THREE.DoubleSide,
           depthWrite: false,
@@ -2231,15 +2232,15 @@ export class SceneRenderer {
       garden: new THREE.MeshStandardMaterial({ map: texGarden, bumpMap: bumpGarden, bumpScale: 0.07, roughness: 0.75, metalness: 0.05 }),
       fountain_base: new THREE.MeshStandardMaterial({ map: texDarkAlloy, bumpMap: bumpDarkAlloy, bumpScale: 0.05, roughness: 0.55, metalness: 0.4 }),
       fountain_rim: new THREE.MeshStandardMaterial({
-        color: 0x00f0ff,
-        roughness: 0.3,
-        emissive: 0x0099bb,
-        emissiveIntensity: 0.65
+        color: 0x9fb2bf,
+        roughness: 0.35,
+        emissive: 0x6d8693,
+        emissiveIntensity: 0.25
       }),
       fountain_pillar: new THREE.MeshStandardMaterial({ map: texDarkAlloy, bumpMap: bumpDarkAlloy, bumpScale: 0.05, roughness: 0.5, metalness: 0.4 }),
       bench: new THREE.MeshStandardMaterial({ map: texDarkAlloy, bumpMap: bumpDarkAlloy, bumpScale: 0.04, roughness: 0.55, metalness: 0.45 }),
       lamp_post: new THREE.MeshStandardMaterial({ color: 0x1e242c, roughness: 0.35, metalness: 0.85 }),
-      lamp_head: new THREE.MeshStandardMaterial({ color: 0xfff088, emissive: 0xffdd44, emissiveIntensity: 2.0 }),
+      lamp_head: new THREE.MeshStandardMaterial({ color: 0xffe6b0, emissive: 0xffc86a, emissiveIntensity: 1.4 }),
       bollard: new THREE.MeshStandardMaterial({ map: texHazard, roughness: 0.5, metalness: 0.25 }),
       // Standard (not Physical/clearcoat): roads cover a large share of the
       // screen and a faint clearcoat lobe at roughness 0.34 isn't worth a
@@ -2664,8 +2665,8 @@ export class SceneRenderer {
 
     const shrinePyramidGeo = new THREE.ConeGeometry(0.8, 1.2, 4)
     const shrinePyramidMat = new THREE.MeshStandardMaterial({
-      color: 0x00f0ff,
-      emissive: 0x0099bb,
+      color: 0xe08a3a,
+      emissive: 0xa86a32,
       emissiveIntensity: 0.85,
       roughness: 0.12,
       metalness: 0.9
@@ -2682,7 +2683,7 @@ export class SceneRenderer {
 
     const ring1 = new THREE.Mesh(
       new THREE.TorusGeometry(1.35, 0.022, 8, 36),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 })
+      new THREE.MeshBasicMaterial({ color: 0xd69a5a, transparent: true, opacity: 0.75 })
     )
     ring1.rotation.x = Math.PI * 0.28
     ring1.rotation.y = Math.PI * 0.15
@@ -2690,7 +2691,7 @@ export class SceneRenderer {
 
     const ring2 = new THREE.Mesh(
       new THREE.TorusGeometry(1.1, 0.02, 8, 36),
-      new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.65 })
+      new THREE.MeshBasicMaterial({ color: 0xe08a3a, transparent: true, opacity: 0.65 })
     )
     ring2.rotation.x = -Math.PI * 0.32
     ring2.rotation.z = Math.PI * 0.25
@@ -2721,7 +2722,7 @@ export class SceneRenderer {
       const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.28, 1.2), droneBodyMat)
       const nose = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.3), droneBodyMat)
       nose.position.set(0, -0.02, -0.7)
-      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0xe08a3a })
       const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), eyeMat)
       eye.position.set(0, -0.05, -0.85)
       const blinkMat = new THREE.MeshBasicMaterial({ color: 0xff3344 })
@@ -3297,7 +3298,7 @@ export class SceneRenderer {
     group.add(nameplate)
 
     const beaconMat = new THREE.MeshBasicMaterial({
-      color: p.isBot ? 0x64748b : 0x00f0ff,
+      color: p.isBot ? 0x64748b : 0xe08a3a,
       wireframe: true,
       transparent: true,
       opacity: 0.85,
@@ -3315,7 +3316,7 @@ export class SceneRenderer {
     shieldGroup.visible = false
 
     // Faint FrontSide fill — carries the hit-flash, never hides the pilot.
-    const innerShieldMat = makeShieldDomeMaterial(0x00f0ff)
+    const innerShieldMat = makeShieldDomeMaterial(0xe08a3a)
     innerShieldMat.userData.role = 'fill'
     const innerShield = new THREE.Mesh(new THREE.SphereGeometry(1.35, 32, 24), innerShieldMat)
     shieldGroup.add(innerShield)
@@ -3323,14 +3324,14 @@ export class SceneRenderer {
     // BackSide rim shell: additive back faces pile up at the silhouette,
     // faking a fresnel edge without a shader. This is the readable boundary.
     const rimShieldMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xd69a5a,
       transparent: true,
       opacity: 0.5,
       blending: THREE.AdditiveBlending,
       side: THREE.BackSide,
       depthWrite: false
     })
-    rimShieldMat.userData.baseColor = new THREE.Color(0x38bdf8)
+    rimShieldMat.userData.baseColor = new THREE.Color(0xd69a5a)
     rimShieldMat.userData.flash = 0
     rimShieldMat.userData.role = 'rim'
     const rimShield = new THREE.Mesh(new THREE.SphereGeometry(1.45, 32, 24), rimShieldMat)
@@ -3379,7 +3380,7 @@ export class SceneRenderer {
       this.muzzleFlash.visible = true
       this.muzzleFlashTime = 0.06
     }
-    const color = superActive ? 0xffaa00 : 0x00f0ff
+    const color = superActive ? 0xffaa00 : 0xe08a3a
     this.armConduitMat.color.setHex(color)
     this.armCoreMat.color.setHex(color)
   }
@@ -3467,7 +3468,7 @@ export class SceneRenderer {
 
     this.shieldLens.visible = s > 0.02
     this.shieldLens.scale.setScalar(Math.max(0.001, s))
-    this.shieldLensMat.color.setHex(0x00f0ff).multiplyScalar(0.6 + s * 1.8)
+    this.shieldLensMat.color.setHex(0xe08a3a).multiplyScalar(0.6 + s * 1.8)
   }
 
   setFirstPersonShield(active: boolean) {
@@ -3511,7 +3512,7 @@ export class SceneRenderer {
     const group = new THREE.Group()
     group.position.set(ox, oy, oz)
 
-    const color = superActive ? 0xffaa00 : 0x00f0ff
+    const color = superActive ? 0xffaa00 : 0xe08a3a
 
     // Inner bright beam core (shared geo/mat — never disposed)
     const coreMesh = new THREE.Mesh(fxProjectileCoreGeo, fxProjectileCoreMat)
@@ -3539,7 +3540,7 @@ export class SceneRenderer {
     })
   }
 
-  spawnImpactSparks(pos: THREE.Vector3, color: number = 0x00f0ff) {    const count = 6
+  spawnImpactSparks(pos: THREE.Vector3, color: number = 0xe08a3a) {    const count = 6
     const sparkMat = fxAdditiveMat(color, 0.9)
     for (let i = 0; i < count; i++) {
       const mesh = new THREE.Mesh(fxSparkGeo, sparkMat)
@@ -3557,7 +3558,7 @@ export class SceneRenderer {
   /** Chassis-destroyed spectacle: spark burst + core flash + shockwave ring. */
   killEffect(x: number, y: number, z: number) {
     const pos = new THREE.Vector3(x, y, z)
-    const cols = [0xffffff, 0xffaa00, 0x00f0ff]
+    const cols = [0xffffff, 0xffaa00, 0xe08a3a]
     for (let i = 0; i < 26; i++) {
       const mesh = new THREE.Mesh(fxSparkGeo, fxAdditiveMat(cols[i % 3], 0.95))
       mesh.position.copy(pos)
@@ -3737,7 +3738,7 @@ export class SceneRenderer {
     // 3. Ground holographic projection ring
     const groundRingGeo = new THREE.RingGeometry(1.95, 2.15, 32)
     const matGlow = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xe08a3a,
       transparent: true,
       opacity: 0.85,
       side: THREE.DoubleSide,
@@ -3784,7 +3785,7 @@ export class SceneRenderer {
     // 6. Vertical kinetic accelerator beacon beam (visible from a distance across map)
     const beamGeo = new THREE.CylinderGeometry(1.2, 1.2, 16, 16, 1, true)
     const matBeam = new THREE.MeshBasicMaterial({
-      color: 0x00f0ff,
+      color: 0xe08a3a,
       transparent: true,
       opacity: 0.22,
       depthWrite: false,
@@ -3815,7 +3816,7 @@ export class SceneRenderer {
     if (!p) return
 
     if (withEffect) {
-      this.spawnImpactSparks(new THREE.Vector3(p.group.position.x, p.baseY + 0.4, p.group.position.z), 0x00f0ff)
+      this.spawnImpactSparks(new THREE.Vector3(p.group.position.x, p.baseY + 0.4, p.group.position.z), 0xe08a3a)
     }
 
     this.scene.remove(p.group)
@@ -3906,7 +3907,7 @@ export class SceneRenderer {
 
   triggerJumpPadEffect(x: number, y: number, z: number) {
     // Kinetic launch shockwave spark burst
-    this.spawnImpactSparks(new THREE.Vector3(x, y + 0.4, z), 0x00f0ff)
+    this.spawnImpactSparks(new THREE.Vector3(x, y + 0.4, z), 0xe08a3a)
     for (let i = 0; i < 14; i++) {
       const ang = Math.random() * Math.PI * 2
       const spd = 1.6 + Math.random() * 3.8
@@ -3967,7 +3968,7 @@ export class SceneRenderer {
     }
 
     // Update conduits color (dimmed while in open-hand form)
-    const themeColor = superActive ? 0xffaa00 : 0x00f0ff
+    const themeColor = superActive ? 0xffaa00 : 0xe08a3a
     this.armConduitMat.color.setHex(themeColor).lerp(this.morphDim, (1 - this.blasterMorph) * 0.6)
     this.armCoreMat.color.setHex(themeColor).lerp(this.morphDim, (1 - this.blasterMorph) * 0.6)
 
@@ -4017,7 +4018,7 @@ export class SceneRenderer {
       const pulse = 0.75 + 0.25 * Math.sin(this.shieldTime * 2.2)
       const expiring = shieldFrac < 0.25
       const blink = expiring && Math.sin(this.shieldTime * 12) > 0
-      const tint = expiring ? 0xf59e0b : 0x38bdf8
+      const tint = expiring ? 0xf59e0b : 0xd69a5a
       const base = this.fpShieldDomeMat.userData.baseColor as THREE.Color
       this.fpShieldDomeMat.color.copy(base).lerp(fxWarnColor, expiring ? 0.7 : 0).multiplyScalar(0.5 + pulse * 0.7 + this.fpShieldFlash * 1.5)
       this.fpShieldDomeMat.opacity = Math.min(1, (0.08 + this.fpShieldFlash * 0.5) * this.fpShieldFade + 0.03 * pulse * this.fpShieldFade)
@@ -4038,7 +4039,7 @@ export class SceneRenderer {
       p.mesh.position.addScaledVector(p.vel, dt)
       p.dist += p.speed * dt
       if (p.dist >= p.maxDist) {
-        this.spawnImpactSparks(p.mesh.position, superActive ? 0xffaa00 : 0x00f0ff)
+        this.spawnImpactSparks(p.mesh.position, superActive ? 0xffaa00 : 0xe08a3a)
         this.scene.remove(p.mesh)
         this.projectiles.splice(i, 1)
       }
@@ -4233,13 +4234,13 @@ export class SceneRenderer {
       if (remainingSec <= CFG.JUMP_PAD_WARNING_TIME) {
         // Warning phase (last 5 seconds): rapid hazard amber / cyan strobe
         const warnStrobe = Math.sin(this.shieldTime * 18) > 0
-        const col = warnStrobe ? 0xffaa00 : 0x00f0ff
+        const col = warnStrobe ? 0xffaa00 : 0xe08a3a
         p.matGlow.color.setHex(col)
         p.matBeam.color.setHex(col)
         p.matBeam.opacity = warnStrobe ? 0.38 : 0.12
       } else {
-        p.matGlow.color.setHex(0x00f0ff)
-        p.matBeam.color.setHex(0x00f0ff)
+        p.matGlow.color.setHex(0xe08a3a)
+        p.matBeam.color.setHex(0xe08a3a)
         p.matBeam.opacity = 0.18 + 0.08 * Math.sin(this.shieldTime * 3.5 + p.phase)
       }
     }
