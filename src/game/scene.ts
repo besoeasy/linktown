@@ -1284,11 +1284,11 @@ function fxAdditiveMat(color: number, opacity: number): THREE.MeshBasicMaterial 
  * materials (core energy, visor, ...) are merged per material. Bone
  * transforms are untouched, so animation is unchanged.
  */
-const playerArmorMat = new THREE.MeshStandardMaterial({ color: 0x222a36, roughness: 0.35, metalness: 0.85 })
-const playerTrimMat = new THREE.MeshStandardMaterial({ color: 0x3a4659, roughness: 0.28, metalness: 0.90 })
-const playerJointMat = new THREE.MeshStandardMaterial({ color: 0x141820, roughness: 0.55, metalness: 0.70 })
-const playerWeaponMat = new THREE.MeshStandardMaterial({ color: 0x181e26, roughness: 0.3, metalness: 0.9 })
-const playerChamberMat = new THREE.MeshBasicMaterial({ color: 0x080b10 })
+const playerArmorMat = new THREE.MeshStandardMaterial({ color: 0x5a5f58, roughness: 0.72, metalness: 0.32 })
+const playerTrimMat = new THREE.MeshStandardMaterial({ color: 0x3d4348, roughness: 0.58, metalness: 0.55 })
+const playerJointMat = new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.48, metalness: 0.62 })
+const playerWeaponMat = new THREE.MeshStandardMaterial({ color: 0x2c3136, roughness: 0.55, metalness: 0.7 })
+const playerChamberMat = new THREE.MeshBasicMaterial({ color: 0x14120f })
 const chassisTagMats = new Set<THREE.Material>([playerArmorMat, playerTrimMat, playerJointMat, playerWeaponMat])
 
 /** One material for every player's neutral chassis; PBR params come per vertex.
@@ -1594,32 +1594,32 @@ export class SceneRenderer {
     this.robotArm.rotation.set(0.05, -0.06, -0.04)
 
     const armMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x181e26,
-      roughness: 0.32,
-      metalness: 0.88
+      color: 0x2a2f35,
+      roughness: 0.62,
+      metalness: 0.72
     })
     const armCarapaceMat = new THREE.MeshStandardMaterial({
-      color: 0x222b38,
-      roughness: 0.28,
-      metalness: 0.85
+      color: 0x3a3f3a,
+      roughness: 0.78,
+      metalness: 0.28
     })
     const armJointMat = new THREE.MeshStandardMaterial({
-      color: 0x5a6878,
-      roughness: 0.18,
-      metalness: 0.95
+      color: 0x6a6a64,
+      roughness: 0.38,
+      metalness: 0.82
     })
     const chromePinMat = new THREE.MeshStandardMaterial({
-      color: 0x8a99a8,
-      roughness: 0.12,
-      metalness: 0.98
+      color: 0x8a8a84,
+      roughness: 0.24,
+      metalness: 0.92
     })
     const accentGoldMat = new THREE.MeshStandardMaterial({
-      color: 0xd49b38,
-      roughness: 0.3,
-      metalness: 0.9
+      color: 0x9a7a52,
+      roughness: 0.45,
+      metalness: 0.65
     })
-    this.armConduitMat = new THREE.MeshBasicMaterial({ color: 0xe08a3a })
-    this.armCoreMat = new THREE.MeshBasicMaterial({ color: 0xe08a3a })
+    this.armConduitMat = new THREE.MeshBasicMaterial({ color: 0xffa85a })
+    this.armCoreMat = new THREE.MeshBasicMaterial({ color: 0xffc27a })
 
     // 1. Sleek Tapered Forearm Chassis (8-sided faceted profile instead of flat box)
     const sleeveGeo = new THREE.CylinderGeometry(0.046, 0.058, 0.32, 8)
@@ -1708,42 +1708,70 @@ export class SceneRenderer {
       this.robotArm.add(tendon)
     })
 
-    // 4. Central Heavy Pulse Cannon Assembly (Nanite morph: extends on fire)
+    // 4. Compact tactical weapon assembly (extends on fire)
     const blasterGrp = new THREE.Group()
     blasterGrp.position.set(0, 0.004, -0.11)
 
-    const barrelGeo = new THREE.CylinderGeometry(0.028, 0.034, 0.16, 16)
+    // Receiver body
+    const receiver = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.058, 0.14), armMetalMat)
+    receiver.position.set(0, -0.002, 0.01)
+    blasterGrp.add(receiver)
+
+    // Upper rail / top cover
+    const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.012, 0.16), armCarapaceMat)
+    topRail.position.set(0, 0.034, -0.01)
+    blasterGrp.add(topRail)
+
+    // Barrel
+    const barrelGeo = new THREE.CylinderGeometry(0.02, 0.024, 0.18, 12)
     const barrel = new THREE.Mesh(barrelGeo, armJointMat)
     barrel.rotation.x = Math.PI / 2
+    barrel.position.set(0, 0.006, -0.09)
     blasterGrp.add(barrel)
 
-    const muzzleBrakeGeo = new THREE.CylinderGeometry(0.036, 0.034, 0.032, 16)
+    // Muzzle brake
+    const muzzleBrakeGeo = new THREE.CylinderGeometry(0.03, 0.026, 0.034, 12)
     const muzzleBrake = new THREE.Mesh(muzzleBrakeGeo, armMetalMat)
     muzzleBrake.rotation.x = Math.PI / 2
-    muzzleBrake.position.z = -0.082
+    muzzleBrake.position.z = -0.17
     blasterGrp.add(muzzleBrake)
 
-    const glowRingGeo = new THREE.TorusGeometry(0.030, 0.0055, 8, 16)
+    // Magazine
+    const mag = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.07, 0.048), armCarapaceMat)
+    mag.position.set(0, -0.055, 0.015)
+    mag.rotation.x = 0.18
+    blasterGrp.add(mag)
+
+    // Simple optic/sight
+    const sightBase = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.016, 0.04), armMetalMat)
+    sightBase.position.set(0, 0.048, -0.01)
+    blasterGrp.add(sightBase)
+    const sightGlass = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.01, 0.002), this.armCoreMat)
+    sightGlass.position.set(0, 0.05, -0.03)
+    blasterGrp.add(sightGlass)
+
+    // Subtle heat/accent ring
+    const glowRingGeo = new THREE.TorusGeometry(0.024, 0.0035, 8, 16)
     const glowRing = new THREE.Mesh(glowRingGeo, this.armCoreMat)
-    glowRing.position.z = -0.025
+    glowRing.position.set(0, 0.006, -0.055)
     blasterGrp.add(glowRing)
 
-    const apertureRing = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.004, 8, 14), accentGoldMat)
-    apertureRing.position.z = -0.096
+    const apertureRing = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.003, 8, 14), accentGoldMat)
+    apertureRing.position.set(0, 0.006, -0.186)
     blasterGrp.add(apertureRing)
 
     this.robotArm.add(blasterGrp)
     this.blasterBarrel = blasterGrp
 
-    // Central plasma reactor sphere
-    const core = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), this.armCoreMat)
-    core.position.set(0, 0.004, -0.08)
+    // Chamber status indicator
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 10), this.armCoreMat)
+    core.position.set(0.018, 0.012, 0.02)
     this.robotArm.add(core)
     this.blasterCore = core
 
     // Shield projector lens: blooms on the open palm when the barrier is up
     // (barrel sinks away — the hand stops being a gun).
-    this.shieldLensMat = new THREE.MeshBasicMaterial({ color: 0xe08a3a })
+    this.shieldLensMat = new THREE.MeshBasicMaterial({ color: 0xffc27a })
     const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.027, 0.014, 16), this.shieldLensMat)
     lens.rotation.x = Math.PI / 2
     lens.position.set(0, 0.004, -0.125)
@@ -1866,13 +1894,18 @@ export class SceneRenderer {
     this.thumbBaseGroup.add(this.thumbDistalGroup)
     this.robotArm.add(this.thumbBaseGroup)
 
-    // 7. Muzzle Flash Effect (tip of extended blaster barrel z = -0.285)
+    // 7. Muzzle flash (aligned to barrel tip)
     this.muzzleFlash = new THREE.Group()
-    this.muzzleFlash.position.set(0, 0.004, -0.285)
-    const flashCore = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), this.armCoreMat)
-    const flashCross1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.01, 0.01), this.armCoreMat)
-    const flashCross2 = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.22, 0.01), this.armCoreMat)
-    this.muzzleFlash.add(flashCore, flashCross1, flashCross2)
+    this.muzzleFlash.position.set(0, 0.01, -0.305)
+    const flashMat = new THREE.MeshBasicMaterial({ color: 0xffd38a, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false })
+    const flashOuterMat = new THREE.MeshBasicMaterial({ color: 0xff9a3a, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false })
+    const flashCore = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), flashMat)
+    const flashCone = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.11, 8), flashOuterMat)
+    flashCone.rotation.x = -Math.PI / 2
+    flashCone.position.z = -0.03
+    const flashCross1 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.008, 0.008), flashMat)
+    const flashCross2 = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.12, 0.008), flashMat)
+    this.muzzleFlash.add(flashCore, flashCone, flashCross1, flashCross2)
     this.muzzleFlash.visible = false
     this.robotArm.add(this.muzzleFlash)
 
@@ -2963,8 +2996,8 @@ export class SceneRenderer {
     const energyMat = new THREE.MeshStandardMaterial({
       color: PLAYER_COLOR,
       emissive: PLAYER_COLOR,
-      emissiveIntensity: 1.2,
-      roughness: 0.2,
+      emissiveIntensity: 0.65,
+      roughness: 0.25,
       metalness: 0.5
     })
     // 5. Visor Material: High-intensity glowing optic slit
@@ -3193,18 +3226,36 @@ export class SceneRenderer {
     weaponBody.position.set(0, -0.04, 0.12)
     rightForearm.add(weaponBody)
 
-    const gunBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.032, 0.28, 12), jointMat)
+    const gunBarrel = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.03, 0.3, 12), jointMat)
     gunBarrel.rotation.x = Math.PI / 2
-    gunBarrel.position.set(0, -0.02, 0.38)
+    gunBarrel.position.set(0, -0.02, 0.39)
     rightForearm.add(gunBarrel)
 
-    const coil = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.18), energyMat)
-    coil.position.set(0, 0.03, 0.14)
+    const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.02, 0.24), trimMat)
+    topRail.position.set(0, 0.035, 0.16)
+    rightForearm.add(topRail)
+
+    const mag = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.11, 0.07), trimMat)
+    mag.position.set(0, -0.13, 0.1)
+    mag.rotation.x = 0.2
+    rightForearm.add(mag)
+
+    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, 0.06), jointMat)
+    grip.position.set(0, -0.11, -0.02)
+    grip.rotation.x = -0.25
+    rightForearm.add(grip)
+
+    const sight = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.03, 0.05), jointMat)
+    sight.position.set(0, 0.055, 0.02)
+    rightForearm.add(sight)
+
+    const coil = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.015, 0.1), energyMat)
+    coil.position.set(0.04, 0.0, 0.18)
     rightForearm.add(coil)
 
-    const muzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 12), trimMat)
+    const muzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.045, 12), trimMat)
     muzzle.rotation.x = Math.PI / 2
-    muzzle.position.set(0, -0.02, 0.52)
+    muzzle.position.set(0, -0.02, 0.56)
     rightForearm.add(muzzle)
 
     rightArm.rotation.x = -Math.PI / 2 + 0.15
