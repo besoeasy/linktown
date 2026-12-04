@@ -2,11 +2,11 @@
 import { MAP_SIZE } from './map'
 
 // Movement scales linearly with arena size so full-map traversal time stays
-// constant (~20s edge-to-edge at run speed). Reference tuning was done at
-// 300x300 (15 u/s run, 9 u/s walk); changing MAP_SIZE in map.ts rescales both.
+// constant (~25s edge-to-edge at run speed). Reference tuning was done at
+// 300x300 (12 u/s run, 7 u/s walk); changing MAP_SIZE in map.ts rescales both.
 const REFERENCE_MAP_SIZE = 300
-const REFERENCE_RUN_SPEED = 15   // units/sec sprint at reference size
-const REFERENCE_WALK_SPEED = 9   // units/sec base walk at reference size
+const REFERENCE_RUN_SPEED = 12   // units/sec sprint at reference size
+const REFERENCE_WALK_SPEED = 7   // units/sec base walk at reference size
 const speedScale = MAP_SIZE / REFERENCE_MAP_SIZE
 const round1 = (n: number) => Math.round(n * 10) / 10
 
